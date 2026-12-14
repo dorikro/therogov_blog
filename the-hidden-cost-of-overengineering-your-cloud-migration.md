@@ -1,10 +1,8 @@
 # The Hidden Cost of Overengineering Your Cloud Migration
 
-## You can spend a year planning a migration and still know very little about actually running your workloads in the cloud. Another steering committee probably won't fix that.
+## You can spend a year planning a migration and still know very little about actually running your workloads in the cloud.
 
 One project I worked on took 12 months just to plan, and another six months to convince the customer to stop theorizing and start deploying.
-
-Not to finish the migration. To start.
 
 Everyone was terrified of making mistakes, and the plan had become so overengineered it might as well have been a monument to indecision. There were technical questions, sure. But there were also political knots, unclear ownership, and a growing distance between what people were discussing and what anyone had actually tried.
 
@@ -12,7 +10,7 @@ When my team got involved, the job wasn't just architecture. It was getting thin
 
 At one point, I manually brought up in a few hours what the team had estimated would take months to build.
 
-Now, before someone closes the tab: no, bringing something up manually is not the same as making it production-ready. It doesn't prove that the migration could have been finished that afternoon. Security, automation, resilience, operations; all of that still matters.
+A manual deployment is not the same as making something production-ready. It doesn't prove that the migration could have been finished that afternoon. Security, automation, resilience, operations; all of that still matters.
 
 What it did was challenge the estimate. We had something concrete to inspect instead of another theoretical discussion about why the next step was enormous.
 
@@ -26,19 +24,17 @@ The planning loop: more review, same untested assumptions.
 
 The usual argument for more planning is risk reduction. Understand the dependencies, design the target architecture, establish governance, then migrate.
 
-Reasonable. Until "understand the dependencies" quietly becomes "resolve every uncertainty across the entire estate before moving anything."
+The difficulty is deciding how much uncertainty needs to be resolved before the first workload moves. Waiting for a complete understanding of the entire estate is rarely practical.
 
-You won't.
+Discovery produces a working understanding, with gaps. A migration plan doesn't stop being an assumption just because it has been approved.
 
 An application inventory can tell you that a service connects to a database. It may not tell you about the scheduled job running under someone's old service account, the DNS assumption buried in a script, or the batch process that only becomes interesting at month-end.
 
 Those are examples, not reasons to skip discovery. Do the discovery. Talk to the people operating the systems. Look at traffic and configuration, not just the diagram someone updated two years ago.
 
-But recognize what the exercise produces: a working understanding, with gaps. A migration plan doesn't stop being an assumption just because it has been approved.
-
 A bounded deployment gives you another way to test it. Can the application reach what it needs? Does authentication behave as expected? Can the operations team see a failure? What happens when you try to restore the data?
 
-You can discuss those questions for months. Eventually, someone needs to run the test.
+These checks should become part of the migration plan, with clear owners and a practical way to run them.
 
 ## Stop making the first workload carry the entire transformation
 
@@ -48,7 +44,7 @@ The network. The identity model. The deployment process. The application archite
 
 Some of those changes may be necessary. Doing all of them before the first workload moves is a separate decision, and it deserves a much harder look.
 
-If you're changing the hosting environment, application structure, database technology, and release process together, troubleshooting becomes an exercise in guessing which transformation broke the other three.
+Changing the hosting environment, application structure, database technology, and release process together makes it harder to isolate the cause when a test fails.
 
 Separate what must change to move safely from what you want to improve later.
 
@@ -56,7 +52,7 @@ For example, unsupported software, unacceptable access controls, or a dependency
 
 There are good reasons to modernize before moving. There are also workloads worth replacing, retiring, or leaving where they are. I'm not arguing for lifting and shifting the entire data center out of stubbornness.
 
-I'm arguing against turning every workload into a referendum on your perfect future architecture.
+Evaluate modernization separately from the work required to migrate each workload safely.
 
 ## A landing zone needs to support a workload, not every possible workload
 
@@ -64,7 +60,7 @@ You need a foundation. Account or subscription structure, identity, network boun
 
 But a foundation can become its own never-ending program.
 
-Suddenly, the first application is waiting for a shared platform that supports every region, every business unit, three connectivity models, and a disaster recovery requirement nobody has assigned to an actual service.
+That can leave the first application waiting while the platform team designs capabilities for workloads that are not yet scheduled to move.
 
 Start with the requirements of the workloads you're genuinely about to migrate, plus the organization-wide controls you cannot compromise. Build that foundation so it can evolve.
 
@@ -101,7 +97,7 @@ The useful next step is to examine the difference between what you demonstrated 
 
 Now the estimate has something underneath it. Instead of "this takes months," you can discuss the actual tasks, dependencies, and decisions.
 
-Some of them may still take months. Fine. At least you know what you're waiting for.
+The remaining work may still take months, but the estimate can now be tied to specific tasks and dependencies.
 
 ```text
 | A QUICK DEPLOYMENT          | READY TO OPERATE                  |
@@ -149,8 +145,6 @@ If engineers spend months producing designs that never get tested, don't be surp
 
 A workload that has been deployed, tested, and handed over gives the next team something useful: evidence, reusable automation, and a list of things that actually went wrong.
 
-Much better than inheriting the same unanswered questions in a newer template.
-
 ## Make each migration reduce the work for the next one
 
 After the first workload, don't just celebrate the cutover and send the team elsewhere.
@@ -162,6 +156,8 @@ Turn the repeatable parts into code and the exceptions into explicit decisions. 
 That doesn't mean every application should fit the same template. It means teams shouldn't have to rediscover the same DNS, access, logging, and handover problems independently.
 
 I'd rather see a migration approach improve through a few bounded, representative deployments than see another six months spent trying to perfect it in advance.
+
+Much better than inheriting the same unanswered questions in a newer template.
 
 ```text
 +-------------------+     +-------------------+
@@ -180,7 +176,7 @@ The useful loop: test assumptions, operate the workload, and carry the evidence 
 
 ## Plan enough to move safely. Then move.
 
-Some migrations genuinely need long preparation. Data gravity, regulatory obligations, legacy dependencies, and contractual constraints don't disappear because someone writes a blunt blog post.
+Some migrations genuinely need long preparation because of data gravity, regulatory obligations, legacy dependencies, or contractual constraints.
 
 But if the next planning cycle cannot explain which specific risk it will reduce, what decision it will enable, or what evidence it will produce, challenge it.
 
