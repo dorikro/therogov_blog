@@ -1,0 +1,10 @@
++-------------------+     +-------------------+
+| BOUNDED WORKLOAD  |---->| DEPLOY + TEST     |
+| Owner + guardrails|     | Check assumptions |
++---------^---------+     +---------+---------+
+          |                         |
+          |                         v
++---------+---------+     +---------+---------+
+| CAPTURE + AUTOMATE|<----| OPERATE + VERIFY  |
+| Improve next move |     | Observe + recover |
++-------------------+     +-------------------+
