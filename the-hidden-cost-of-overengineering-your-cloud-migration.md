@@ -18,6 +18,10 @@ What it did was challenge the estimate. We had something concrete to inspect ins
 
 That's the part I want to talk about. Not "planning is bad." Planning is necessary. But at some point, the plan needs to survive contact with an actual workload.
 
+![A conceptual loop from planning to review to more questions, then back to planning without a deployment or new runtime evidence.](images/cloud-migration-01-planning-loop.png)
+
+The planning loop: more review, same untested assumptions.
+
 ## Your migration plan is making assumptions too
 
 The usual argument for more planning is risk reduction. Understand the dependencies, design the target architecture, establish governance, then migrate.
@@ -99,6 +103,18 @@ Now the estimate has something underneath it. Instead of "this takes months," yo
 
 Some of them may still take months. Fine. At least you know what you're waiting for.
 
+```text
+| A QUICK DEPLOYMENT          | READY TO OPERATE                  |
+|-----------------------------|-----------------------------------|
+| Shows a path can work       | Repeatable deployment             |
+| Tests a bounded scope       | Approved access and boundaries    |
+| Exposes concrete gaps       | Monitoring and incident response  |
+| Does not prove recovery     | Tested recovery and rollback      |
+| May depend on its creator   | Named owner and usable runbooks   |
+```
+
+A conceptual comparison, not a checklist of what was missing on that customer project. Getting it running and being ready to operate it are different milestones.
+
 ## Pick a first workload that teaches you something
 
 "Start small" is good advice, but it's incomplete.
@@ -146,6 +162,21 @@ Turn the repeatable parts into code and the exceptions into explicit decisions. 
 That doesn't mean every application should fit the same template. It means teams shouldn't have to rediscover the same DNS, access, logging, and handover problems independently.
 
 I'd rather see a migration approach improve through a few bounded, representative deployments than see another six months spent trying to perfect it in advance.
+
+```text
++-------------------+     +-------------------+
+| BOUNDED WORKLOAD  |---->| DEPLOY + TEST     |
+| Owner + guardrails|     | Check assumptions |
++---------^---------+     +---------+---------+
+          |                         |
+          |                         v
++---------+---------+     +---------+---------+
+| CAPTURE + AUTOMATE|<----| OPERATE + VERIFY  |
+| Improve next move |     | Observe + recover |
++-------------------+     +-------------------+
+```
+
+The useful loop: test assumptions, operate the workload, and carry the evidence into the next move. Each step still has its own readiness checks.
 
 ## Plan enough to move safely. Then move.
 

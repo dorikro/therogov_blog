@@ -1,0 +1,7 @@
+| A QUICK DEPLOYMENT          | READY TO OPERATE                  |
+|-----------------------------|-----------------------------------|
+| Shows a path can work       | Repeatable deployment             |
+| Tests a bounded scope       | Approved access and boundaries    |
+| Exposes concrete gaps       | Monitoring and incident response  |
+| Does not prove recovery     | Tested recovery and rollback      |
+| May depend on its creator   | Named owner and usable runbooks   |

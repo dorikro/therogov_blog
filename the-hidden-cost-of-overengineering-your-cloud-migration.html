@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Hidden Cost of Overengineering Your Cloud Migration</title>
-<style>body{max-width:740px;margin:48px auto;padding:0 24px;color:#242424;font:21px/1.65 Georgia,serif}h1,h2{font-family:Arial,sans-serif;line-height:1.2}h1{font-size:42px}h2{font-size:28px;margin-top:1.6em}li{margin:0.35em 0}</style>
+<style>body{max-width:740px;margin:48px auto;padding:0 24px;color:#242424;font:21px/1.65 Georgia,serif}h1,h2{font-family:Arial,sans-serif;line-height:1.2}h1{font-size:42px}h2{font-size:28px;margin-top:1.6em}li{margin:0.35em 0}figure{margin:2em 0}img{display:block;max-width:100%;height:auto}figcaption{margin-top:0.75em;color:#555;font:16px/1.5 Arial,sans-serif}pre{overflow-x:auto;padding:20px;background:#f5f5f5;color:#242424;font:15px/1.6 "Courier New",monospace}</style>
 </head>
 <body>
 <article>
@@ -18,6 +18,10 @@
 <p>Now, before someone closes the tab: no, bringing something up manually is not the same as making it production-ready. It doesn&#x27;t prove that the migration could have been finished that afternoon. Security, automation, resilience, operations; all of that still matters.</p>
 <p>What it did was challenge the estimate. We had something concrete to inspect instead of another theoretical discussion about why the next step was enormous.</p>
 <p>That&#x27;s the part I want to talk about. Not &quot;planning is bad.&quot; Planning is necessary. But at some point, the plan needs to survive contact with an actual workload.</p>
+<figure>
+<img src="images/cloud-migration-01-planning-loop.png" alt="A conceptual loop from planning to review to more questions, then back to planning without a deployment or new runtime evidence.">
+<figcaption>The planning loop: more review, same untested assumptions.</figcaption>
+</figure>
 <h2>Your migration plan is making assumptions too</h2>
 <p>The usual argument for more planning is risk reduction. Understand the dependencies, design the target architecture, establish governance, then migrate.</p>
 <p>Reasonable. Until &quot;understand the dependencies&quot; quietly becomes &quot;resolve every uncertainty across the entire estate before moving anything.&quot;</p>
@@ -67,6 +71,16 @@
 </ul>
 <p>Now the estimate has something underneath it. Instead of &quot;this takes months,&quot; you can discuss the actual tasks, dependencies, and decisions.</p>
 <p>Some of them may still take months. Fine. At least you know what you&#x27;re waiting for.</p>
+<figure>
+<pre><code>| A QUICK DEPLOYMENT          | READY TO OPERATE                  |
+|-----------------------------|-----------------------------------|
+| Shows a path can work       | Repeatable deployment             |
+| Tests a bounded scope       | Approved access and boundaries    |
+| Exposes concrete gaps       | Monitoring and incident response  |
+| Does not prove recovery     | Tested recovery and rollback      |
+| May depend on its creator   | Named owner and usable runbooks   |</code></pre>
+<figcaption>A conceptual comparison, not a checklist of what was missing on that customer project. Getting it running and being ready to operate it are different milestones.</figcaption>
+</figure>
 <h2>Pick a first workload that teaches you something</h2>
 <p>&quot;Start small&quot; is good advice, but it&#x27;s incomplete.</p>
 <p>Migrating a disposable application with no meaningful dependencies may prove very little about the systems coming next. Starting with your most business-critical database is a different kind of bad idea.</p>
@@ -91,6 +105,19 @@
 <p>Turn the repeatable parts into code and the exceptions into explicit decisions. Then test that approach on the next workload.</p>
 <p>That doesn&#x27;t mean every application should fit the same template. It means teams shouldn&#x27;t have to rediscover the same DNS, access, logging, and handover problems independently.</p>
 <p>I&#x27;d rather see a migration approach improve through a few bounded, representative deployments than see another six months spent trying to perfect it in advance.</p>
+<figure>
+<pre><code>+-------------------+     +-------------------+
+| BOUNDED WORKLOAD  |----&gt;| DEPLOY + TEST     |
+| Owner + guardrails|     | Check assumptions |
++---------^---------+     +---------+---------+
+          |                         |
+          |                         v
++---------+---------+     +---------+---------+
+| CAPTURE + AUTOMATE|&lt;----| OPERATE + VERIFY  |
+| Improve next move |     | Observe + recover |
++-------------------+     +-------------------+</code></pre>
+<figcaption>The useful loop: test assumptions, operate the workload, and carry the evidence into the next move. Each step still has its own readiness checks.</figcaption>
+</figure>
 <h2>Plan enough to move safely. Then move.</h2>
 <p>Some migrations genuinely need long preparation. Data gravity, regulatory obligations, legacy dependencies, and contractual constraints don&#x27;t disappear because someone writes a blunt blog post.</p>
 <p>But if the next planning cycle cannot explain which specific risk it will reduce, what decision it will enable, or what evidence it will produce, challenge it.</p>
